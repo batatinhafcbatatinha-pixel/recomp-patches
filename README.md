@@ -1,5 +1,8 @@
 # recomp-patches
 
+**English** | [Português (Brasil)](docs/README.pt-BR.md)
+
+
 Patches and cheats we wrote for games running through our recompilers and emulator forks
 ([PS2Recomp](https://github.com/batatinhafcbatatinha-pixel/PS2Recomp),
 [AnyPS5](https://github.com/batatinhafcbatatinha-pixel/AnyPS5),
