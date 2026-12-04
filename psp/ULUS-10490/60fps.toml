@@ -1,0 +1,13 @@
+# title: 60 fps
+# description: Removes the game's wait for a second vertical blank, so it draws a new picture every vblank. Active when the recompiler's frame rate setting ([Timing] FrameRate) is above 30.
+# author: batatinhafcbatatinha-pixel
+# version: ULUS-10490, PARAM.SFO DISC_VERSION 1.01
+# tested: PSPRecomp (generic profile, Direct3D 12), 2026-12-04: 58 new pictures per second, correct picture
+
+# The frame-wait loop's backward branch (b -9) becomes a no-op.
+[[patches]]
+address = 0x0890D694
+original = 0x1000FFF7
+replace = 0x00000000
+name = "60 fps: frame wait loop"
+enabled_by = "Timing.FrameRate>30"

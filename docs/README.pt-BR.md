@@ -17,6 +17,7 @@ Nada neste repositório é código ou dado de jogo. Um patch contém onde escrev
 | Console | Jogo | Patch | Arquivo |
 | --- | --- | --- | --- |
 | PS2 | The Sopranos: Road to Respect | 60 fps | `ps2/SLUS-21388_sopranos-road-to-respect.pnach` |
+| PSP | Grand Theft Auto: Chinatown Wars (ULUS-10490, 1.01) | 60 fps | `psp/ULUS-10490/60fps.toml` |
 | PS5 | Control Ultimate Edition | Saída e renderização 854x480 | `ps5/PPSA01949/render-480p-output-480p.json` |
 | PS5 | Control Ultimate Edition | Saída e renderização 1280x720 | `ps5/PPSA01949/render-720p-output-720p.json` |
 | PS5 | Control Ultimate Edition | Saída e renderização 1920x1080 | `ps5/PPSA01949/render-1080p-output-1080p.json` |
@@ -27,7 +28,9 @@ Nada neste repositório é código ou dado de jogo. Um patch contém onde escrev
 
 **Port launcher.** Selecione o jogo, abra **Patches** (menu Jogo), escolha **Add repository** e cole
 `batatinhafcbatatinha-pixel/recomp-patches/ps2` (jogos de PS2) ou `batatinhafcbatatinha-pixel/recomp-patches/ps5`
-(jogos de PS5). Os itens de PS2 são aplicados com **Apply** (`tools/ps2port hotpatch`). Os itens de PS5 aparecem na
+(jogos de PS5). Os itens de PS2 são aplicados com **Apply** (`tools/ps2port hotpatch`). Os itens de PSP (listados
+pelos launchers depois da v0.10.0) vão para o `patches.toml` do port; o `tools/pspport` do PSPRecomp os traduz e
+compila no próximo play. Manualmente: copie o arquivo para `<port>/patches.toml`. Os itens de PS5 aparecem na
 lista; para aplicá-los pelo launcher é preciso um launcher e um `tools/ps5port` do AnyPS5 com suporte ao formato
 JSON deste repositório, que ainda não foi lançado. Até lá, use a ferramenta abaixo.
 
@@ -49,6 +52,11 @@ JSON deste repositório, que ainda não foi lançado. Até lá, use a ferramenta
 - `ps2/<SERIAL>_<name>.pnach`: texto pnach do PCSX2 (`patch=1,EE,<address>,extended,<value>`), uma seção `[Title]`
   por patch com `author=` e `description=`.
 - `ps5/<TITLE ID>/<name>.json`: veja [FORMAT.md](../FORMAT.md).
+- `psp/<DISC ID>/<name>.toml`: lista de patches do PSPRecomp, as tabelas `[[patches]]` que o `psp_recomp` lê ao
+  traduzir o jogo (`address`, palavra `original`, palavra `replace`, `name`, condição `enabled_by` sobre uma
+  configuração; veja `docs/PROFILE_GUIDE.md` do PSPRecomp). Os textos que o launcher mostra vêm das linhas de
+  comentário `# title:`, `# description:`, `# author:`, `# version:` e `# tested:`. Uma palavra diferente do
+  `original` esperado interrompe a tradução.
 - Outros consoles ganham uma pasta no formato que o recompilador deles lê, quando tivermos um patch para eles.
 
 Cada patch vale para a versão exata do jogo que ele nomeia. Um padrão que não é encontrado exatamente uma vez
